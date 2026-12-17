@@ -72,13 +72,13 @@ public class AuthController {
 
         User saved = userRepository.save(user);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(new AuthResponse(
-                saved.getId(),
-                saved.getEmail(),
-                saved.getRole(),
-                saved.getStoreName(),
-                saved.getAuthToken()
-        ));
+        return ResponseEntity.ok(new AuthResponse(
+             saved.getId(),
+             saved.getEmail(),
+             saved.getRole(),
+             saved.getStoreName(),
+             saved.getAuthToken()
+         ));
     }
 
     @PostMapping("/login")
