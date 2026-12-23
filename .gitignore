@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local Secrets & Temp Files ###
+application-local.properties
+*.diff
+uploads/
