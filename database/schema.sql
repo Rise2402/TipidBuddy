@@ -10,6 +10,9 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role          VARCHAR(20)  NOT NULL CHECK (role IN ('CUSTOMER', 'SELLER')),
     store_name    VARCHAR(100),
+    store_description VARCHAR(500),
+    store_address VARCHAR(255),
+    store_contact_number VARCHAR(30),
     auth_token    VARCHAR(36),
     created_at    TIMESTAMP    NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_seller_has_store
@@ -23,6 +26,7 @@ CREATE TABLE products (
     category       VARCHAR(20)   NOT NULL CHECK (category IN ('SARI_SARI', 'WET_MARKET', 'FOOD')),
     price          NUMERIC(10,2) NOT NULL CHECK (price > 0),
     stock_quantity INT           NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
+    image_url      VARCHAR(500),
     is_active      BOOLEAN       NOT NULL DEFAULT TRUE
 );
 

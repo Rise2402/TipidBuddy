@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TipidBuddy | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+</head>
+<body data-page="login">
+  <main class="auth-layout">
+    <section class="auth-card">
+      <a class="brand" href="index.html" style="display: block; text-align: center;">TipidBuddy<span>.</span></a>
+      <img class="login-mascot" src="assets/kiko%20the%20carabao.png" alt="Kiko the Carabao mascot carrying a market basket">
+      <p class="eyebrow" style="text-align: center;">YOUR EVERYDAY LOCAL MARKET</p>
+      <h1>Welcome back!</h1>
+      <p class="muted">Log in to shop nearby or manage your store.</p>
+
+      <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" class="form-stack">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">Log in</button>
+      </form>
+
+      <div class="form-divider">or create an account</div>
+      <form id="register-form" class="form-stack">
+        <label for="register-email">Email</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" required>
+        <label for="register-password">Password</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" required>
+        <label for="register-role">Account type</label>
+        <select id="register-role" name="role" required>
+          <option value="CUSTOMER">Customer</option>
+          <option value="SELLER">Seller</option>
+        </select>
+        <div id="store-name-group" hidden>
+          <label for="register-store-name">Store name</label>
+          <input id="register-store-name" name="storeName" type="text" placeholder="Your store name">
+        </div>
+        <button class="btn btn-secondary" type="submit">Create account</button>
+      </form>
+      <p class="small muted">TipidBuddy MVP · Local development</p>
+    </section>
+  </main>
+</body>
+</html>

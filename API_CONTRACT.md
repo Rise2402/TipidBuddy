@@ -81,7 +81,8 @@
       "category": "FOOD",
       "price": 120.00,
       "stockQuantity": 15,
-      "storeName": "Ana's Sari-Sari"
+      "storeName": "Ana's Sari-Sari",
+      "imageUrl": "/uploads/550e8400-e29b-41d4-a716-446655440000.jpg"
     }
   ]
   ```
@@ -98,7 +99,8 @@
       "name": "Chicken Adobo",
       "category": "FOOD",
       "price": 120.00,
-      "stockQuantity": 15
+      "stockQuantity": 15,
+      "imageUrl": "/uploads/550e8400-e29b-41d4-a716-446655440000.jpg"
     }
   ]
   ```
@@ -113,7 +115,8 @@
     "name": "Chicken Adobo",
     "category": "FOOD",
     "price": 120.00,
-    "stockQuantity": 15
+    "stockQuantity": 15,
+    "imageUrl": "/uploads/550e8400-e29b-41d4-a716-446655440000.jpg"
   }
   ```
 * **Response (`200 OK`):**
@@ -123,7 +126,8 @@
     "name": "Chicken Adobo",
     "category": "FOOD",
     "price": 120.00,
-    "stockQuantity": 15
+    "stockQuantity": 15,
+    "imageUrl": "/uploads/550e8400-e29b-41d4-a716-446655440000.jpg"
   }
   ```
 
@@ -160,6 +164,49 @@
     "message": "Product deleted"
   }
   ```
+
+### 2.6 Upload a Product Image
+* **Endpoint:** `POST /api/seller/products/upload-image`
+* **Access:** `SELLER` only
+* **Request:** `multipart/form-data` with a `file` field
+* **Rules:** JPG, PNG, and WebP only; maximum 5 MB per file.
+* **Response (`200 OK`):**
+  ```json
+  {
+    "imageUrl": "/uploads/550e8400-e29b-41d4-a716-446655440000.jpg"
+  }
+  ```
+
+The database must include the nullable image column:
+
+```sql
+ALTER TABLE products
+ADD COLUMN image_url VARCHAR(500);
+```
+
+### 2.7 Read and Update Seller Store Details
+* **Endpoints:** `GET /api/seller/store`, `PUT /api/seller/store`
+* **Access:** `SELLER` only
+* **Rules:** Store name is required (maximum 100 characters); description (500), address (255), and contact number (30) are optional.
+* **Update Request (`PUT`):**
+  ```json
+  {
+    "storeName": "Ana's Sari-Sari",
+    "description": "Neighborhood essentials and local favorites.",
+    "address": "123 Market Road",
+    "contactNumber": "+63 912 345 6789"
+  }
+  ```
+* **Response (`200 OK`, both endpoints):**
+  ```json
+  {
+    "storeName": "Ana's Sari-Sari",
+    "description": "Neighborhood essentials and local favorites.",
+    "address": "123 Market Road",
+    "contactNumber": "+63 912 345 6789"
+  }
+  ```
+* Public storefront products include `storeDescription`, `storeAddress`, and `storeContactNumber` for display.
 
 ---
 

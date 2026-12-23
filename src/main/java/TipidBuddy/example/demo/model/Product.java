@@ -29,6 +29,9 @@ public class Product {
     @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     protected Product() {}
     public Product(User seller, String name, Category category, BigDecimal price, int stockQuantity) {
         this.seller = seller; this.name = name; this.category = category;
@@ -47,4 +50,6 @@ public class Product {
     public void setStockQuantity(int stockQuantity) { this.stockQuantity = stockQuantity; }
     public boolean isActive() { return isActive; }
     public void setActive(boolean active) { this.isActive = active; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TipidBuddy | My Orders</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+</head>
+<body data-page="orders">
+  <header class="site-header">
+    <a class="brand" href="index.html">TipidBuddy<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Marketplace</a>
+      <a href="orders.html" class="active" data-customer-only>My orders</a>
+      <a href="seller.html" data-seller-only>Seller dashboard</a>
+      <button class="link-button" id="logout-button" data-auth-only type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page-shell narrow-shell">
+    <section class="page-intro">
+      <p class="eyebrow">ORDER ACTIVITY</p>
+      <h1>Your orders</h1>
+      <p class="muted">Check the items you've ordered and their latest status.</p>
+    </section>
+    <div id="message" class="message" role="alert" aria-live="polite"></div>
+    <div id="orders-list" class="orders-list"><p class="muted">Loading orders...</p></div>
+  </main>
+  <footer class="site-footer">TipidBuddy · Shop local, save more.</footer>
+</body>
+</html>

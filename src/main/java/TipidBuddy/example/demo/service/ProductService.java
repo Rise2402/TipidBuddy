@@ -38,6 +38,7 @@ public class ProductService {
     @Transactional
     public SellerProductResponse create(User seller, ProductRequest req) {
         Product p = new Product(seller, req.name().trim(), req.category(), req.price(), req.stockQuantity());
+        p.setImageUrl(req.imageUrl());
         return SellerProductResponse.from(repo.save(p));
     }
 
@@ -48,6 +49,9 @@ public class ProductService {
         p.setCategory(req.category());
         p.setPrice(req.price());
         p.setStockQuantity(req.stockQuantity());
+        if (req.imageUrl() != null) {
+            p.setImageUrl(req.imageUrl());
+        }
         return SellerProductResponse.from(p);
     }
 

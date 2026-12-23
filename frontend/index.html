@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TipidBuddy | Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+</head>
+<body data-page="marketplace">
+  <header class="site-header">
+    <a class="brand" href="index.html">TipidBuddy<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Marketplace</a>
+      <a href="orders.html" data-customer-only>My orders</a>
+      <a href="seller.html" data-seller-only>Seller dashboard</a>
+      <a href="login.html" data-guest-only>Login</a>
+      <button class="link-button" id="logout-button" data-auth-only type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SUPPORT YOUR LOCAL COMMUNITY</p>
+        <h1>Good finds, <span>nearby.</span></h1>
+        <p class="muted">Browse everyday goods, fresh market items, and local food.</p>
+      </div>
+      <img class="hero-mascot" src="assets/kiko%20the%20carabao.png" alt="Kiko the Carabao carrying a market basket">
+    </section>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE MARKETPLACE</p><h2>Available products</h2></div>
+        </div>
+        <div class="toolbar">
+          <input id="search-input" type="search" placeholder="Search product or store..." aria-label="Search products">
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option value="SARI_SARI">Sari-sari</option>
+            <option value="WET_MARKET">Wet market</option>
+            <option value="FOOD">Food</option>
+          </select>
+          <button class="btn btn-secondary" id="search-button" type="button">Search</button>
+        </div>
+        <div id="message" class="message" role="alert" aria-live="polite"></div>
+        <div id="product-list" class="product-grid">
+          <p class="muted">Loading products...</p>
+        </div>
+      </div>
+
+      <aside class="cart-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR BASKET</p><h2>My cart</h2></div></div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-total"><span>Total</span><strong id="cart-total">₱0.00</strong></div>
+        <button class="btn btn-primary full-width" id="checkout-button" type="button">Checkout</button>
+        <p class="small muted">Your cart is saved in this browser until checkout.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">TipidBuddy · Shop local, save more.</footer>
+</body>
+</html>

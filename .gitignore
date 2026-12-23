@@ -35,3 +35,4 @@ build/
 ### Local Secrets & Temp Files ###
 application-local.properties
 *.diff
+uploads/
